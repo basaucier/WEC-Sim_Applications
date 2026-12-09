@@ -10,6 +10,9 @@ mcr.metadata(:,4) = clusterMeanPower;
 mcr.metadata_header{1,4} = 'clusterMeanPower'; % negative is producing power
 
 % Save MCR file
+if exist('mcr_results', 'dir') ~= 7
+    mkdir('mcr_results');
+end
 outputFile = fullfile('mcr_results',sprintf('%.0f_results.mat', optDamping));
 save(outputFile,'mcr');
 
